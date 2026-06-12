@@ -1,0 +1,521 @@
+{
+    "organization": {
+        "id": "55f23dfff3e5bb0b46002dfd",
+        "name": "OpsTree Global",
+        "website_url": "http://www.opstree.com",
+        "angellist_url": null,
+        "linkedin_url": "http://www.linkedin.com/company/opstree-solutions",
+        "twitter_url": "https://twitter.com/opstreedevops",
+        "facebook_url": "https://facebook.com/opstree",
+        "primary_phone": {
+            "number": "+91 12 0413 7323",
+            "source": "Account",
+            "sanitized_number": "+911204137323"
+        },
+        "languages": [
+            "English"
+        ],
+        "alexa_ranking": null,
+        "phone": "+91 12 0413 7323",
+        "linkedin_uid": "9304199",
+        "founded_year": 2014,
+        "publicly_traded_symbol": null,
+        "publicly_traded_exchange": null,
+        "logo_url": "https://zenprospect-production.s3.amazonaws.com/uploads/pictures/69ae0d33ee4a090001ef01d8/picture",
+        "crunchbase_url": null,
+        "primary_domain": "opstree.com",
+        "sic_codes": [
+            "7375"
+        ],
+        "naics_codes": [
+            "54151"
+        ],
+        "sanitized_phone": "+911204137323",
+        "industry": "information technology & services",
+        "estimated_num_employees": 270,
+        "keywords": [
+            "github",
+            "kubernetes",
+            "docker",
+            "ansible",
+            "grafana",
+            "ali cloud",
+            "gitlab",
+            "elk",
+            "jenkins",
+            "aws",
+            "azure",
+            "python",
+            "devops consulting",
+            "devops",
+            "prometheus",
+            "git",
+            "cloud computing",
+            "sre",
+            "teraform",
+            "devsecops",
+            "it services & it consulting",
+            "devops & cloud",
+            "cost optimization",
+            "containerization",
+            "security automation",
+            "serverless architecture",
+            "finance",
+            "consulting",
+            "b2b",
+            "cloud solutions",
+            "cloud migration & optimization",
+            "application modernization",
+            "education",
+            "penetration testing",
+            "logistics",
+            "computer systems design and related services",
+            "gen ai applications",
+            "performance tuning",
+            "data engineering",
+            "software development",
+            "financial services",
+            "data analytics",
+            "retail",
+            "etl management",
+            "generative ai",
+            "ai & generative ai",
+            "media & entertainment",
+            "threat analysis",
+            "travel",
+            "cloud engineering",
+            "services",
+            "infrastructure as code",
+            "ai-driven data solutions",
+            "information technology",
+            "open source technologies",
+            "e-commerce",
+            "threat detection",
+            "open source utilities",
+            "security & monitoring",
+            "microservices",
+            "data warehousing",
+            "healthcare",
+            "devops services",
+            "devsecops transformation",
+            "application security",
+            "infrastructure modernization",
+            "continuous integration",
+            "continuous delivery",
+            "software automation",
+            "middleware management",
+            "observability sre",
+            "platform security management",
+            "data migration",
+            "database optimization",
+            "compliance readiness",
+            "cybersecurity solutions",
+            "api development",
+            "quality engineering",
+            "vulnerability assessment",
+            "automated testing",
+            "monitoring solutions",
+            "ai integration",
+            "incident management",
+            "cloud security posture management",
+            "multi-cloud strategies",
+            "digital transformation",
+            "disaster recovery",
+            "automation in devops",
+            "ci/cd pipelines",
+            "it infrastructure optimization",
+            "agile development",
+            "scalability solutions",
+            "training and workshops",
+            "cloud cost reduction",
+            "security compliance",
+            "data pipeline automation",
+            "cloud migration services",
+            "remote monitoring",
+            "technical consulting",
+            "risk mitigation strategy",
+            "operational efficiency",
+            "software delivery optimization",
+            "containerization services",
+            "enterprise it solutions",
+            "enterprise software",
+            "enterprises",
+            "computer software",
+            "information technology & services",
+            "computer & network security",
+            "consumer internet",
+            "consumers",
+            "internet",
+            "health care",
+            "health, wellness & fitness",
+            "hospital & health care"
+        ],
+        "organization_revenue_printed": "56.2M",
+        "organization_revenue": 56200000,
+        "industries": [
+            "information technology & services"
+        ],
+        "secondary_industries": [],
+        "snippets_loaded": true,
+        "industry_tag_id": "5567cd4773696439b10b0000",
+        "industry_tag_hash": {
+            "information technology & services": "5567cd4773696439b10b0000"
+        },
+        "retail_location_count": 0,
+        "raw_address": "3rd Floor, Tirupati AKC Building. 01-A,, Sector 126, Noida, Uttar Pradesh 201301, IN",
+        "street_address": "",
+        "city": "Noida",
+        "state": "Uttar Pradesh",
+        "postal_code": "201301",
+        "country": "India",
+        "owned_by_organization_id": null,
+        "short_description": "OpsTree Global, also known as OpsTree Solutions, is a DevSecOps engineering company based in India, with offices in Hyderabad and Bengaluru, and expanding into the US and Dubai. Founded by Sandeep Rawat and Shankar Jha, the company specializes in cloud solutions, DevSecOps, database and data engineering, AI-driven automation, platform engineering, and infrastructure security. With a team of over 200 engineers and architects, OpsTree focuses on enhancing operational efficiency and security for enterprises.\n\nThe company offers a range of services, including standardizing infrastructure, managing cloud databases, and providing AI-driven automation for system reliability. Notable products include BuildPiper, an application delivery platform, and Bake Our Own Bread, a talent development initiative. OpsTree serves a diverse clientele, including recognized partnerships with major companies like Apple and McKinsey, and has successfully modernized data stacks for various high-growth platforms. The company fosters a culture of continuous learning and collaboration, earning recognition as one of the \"20 most promising DevOps solution providers\" by CIO Review India.",
+        "suborganizations": [],
+        "num_suborganizations": 0,
+        "annual_revenue_printed": "56.2M",
+        "annual_revenue": 56200000,
+        "total_funding": null,
+        "total_funding_printed": null,
+        "latest_funding_round_date": null,
+        "latest_funding_stage": null,
+        "funding_events": [],
+        "technology_names": [
+            "AWS Key Management Service (KMS)",
+            "AWS Lambda",
+            "AWS SDK for JavaScript",
+            "AWS Secrets Manager",
+            "AWS Trusted Advisor",
+            "Amazon AWS",
+            "Amazon AWS",
+            "Amazon EC2",
+            "Amazon EKS Anywhere",
+            "Amazon ElastiCache",
+            "Amazon Elastic Container Service (Amazon ECS)",
+            "Amazon S3",
+            "Amazon Virtual Private Cloud (Amazon VPC)",
+            "Ansible",
+            "Aurora",
+            "CSS",
+            "Docker",
+            "ELK Stack",
+            "Google Cloud Platform",
+            "Google Font API",
+            "Google Tag Manager",
+            "Grafana",
+            "HTML5 Maker",
+            "Javascript",
+            "Jenkins",
+            "Kubernetes",
+            "Leadfeeder",
+            "LinkedIn Ads",
+            "Linkedin Marketing Solutions",
+            "Microsoft Office 365",
+            "Microsoft PowerShell",
+            "Mobile Friendly",
+            "OpenSearch",
+            "Outlook",
+            "Prometheus",
+            "Python",
+            "REST",
+            "React",
+            "SNS",
+            "Selenium WebDriver",
+            "SendInBlue",
+            "Sizmek (MediaMind)",
+            "Slack",
+            "Terraform",
+            "Terragrunt",
+            "Tor",
+            "WhatsApp",
+            "Woo Commerce",
+            "WordPress.org",
+            "go+",
+            "reCAPTCHA"
+        ],
+        "current_technologies": [
+            {
+                "uid": "aws_key_management_service_kms",
+                "name": "AWS Key Management Service (KMS)",
+                "category": "Security"
+            },
+            {
+                "uid": "aws_lambda",
+                "name": "AWS Lambda",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "aws_sdk_for_javascript",
+                "name": "AWS SDK for JavaScript",
+                "category": "CSS and JavaScript Libraries"
+            },
+            {
+                "uid": "aws_secrets_manager",
+                "name": "AWS Secrets Manager",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "aws_trusted_advisor",
+                "name": "AWS Trusted Advisor",
+                "category": "Analytics and Tracking"
+            },
+            {
+                "uid": "amazon_aws",
+                "name": "Amazon AWS",
+                "category": "Hosting"
+            },
+            {
+                "uid": "amazon_aws",
+                "name": "Amazon AWS",
+                "category": "Hosting"
+            },
+            {
+                "uid": "amazon_ec2",
+                "name": "Amazon EC2",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "amazon_eks_anywhere",
+                "name": "Amazon EKS Anywhere",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "amazon_elasticache",
+                "name": "Amazon ElastiCache",
+                "category": "Database"
+            },
+            {
+                "uid": "amazon_elastic_container_service_amazon_ecs",
+                "name": "Amazon Elastic Container Service (Amazon ECS)",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "amazon_s3",
+                "name": "Amazon S3",
+                "category": "Content Delivery Networks"
+            },
+            {
+                "uid": "amazon_virtual_private_cloud_amazon_vpc",
+                "name": "Amazon Virtual Private Cloud (Amazon VPC)",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "ansible",
+                "name": "Ansible",
+                "category": "Other"
+            },
+            {
+                "uid": "aurora",
+                "name": "Aurora",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "css",
+                "name": "CSS",
+                "category": "CSS and JavaScript Libraries"
+            },
+            {
+                "uid": "docker",
+                "name": "Docker",
+                "category": "Other"
+            },
+            {
+                "uid": "elk_stack",
+                "name": "ELK Stack",
+                "category": "Analytics and Tracking"
+            },
+            {
+                "uid": "google_cloud_platform",
+                "name": "Google Cloud Platform",
+                "category": "Cloud Services"
+            },
+            {
+                "uid": "google_font_api",
+                "name": "Google Font API",
+                "category": "Fonts"
+            },
+            {
+                "uid": "google_tag_manager",
+                "name": "Google Tag Manager",
+                "category": "Tag Management"
+            },
+            {
+                "uid": "grafana",
+                "name": "Grafana",
+                "category": "Analytics and Tracking"
+            },
+            {
+                "uid": "html5_maker",
+                "name": "HTML5 Maker",
+                "category": "Web Presentation Tools"
+            },
+            {
+                "uid": "javascript",
+                "name": "Javascript",
+                "category": "Other"
+            },
+            {
+                "uid": "jenkins",
+                "name": "Jenkins",
+                "category": "Frameworks and Programming Languages"
+            },
+            {
+                "uid": "kubernetes",
+                "name": "Kubernetes",
+                "category": "Other"
+            },
+            {
+                "uid": "leadfeeder",
+                "name": "Leadfeeder",
+                "category": "Analytics and Tracking"
+            },
+            {
+                "uid": "linkedin_ads",
+                "name": "LinkedIn Ads",
+                "category": "Advertising Networks"
+            },
+            {
+                "uid": "linkedin_display_ads__formerly_bizo",
+                "name": "Linkedin Marketing Solutions",
+                "category": "Advertising Networks"
+            },
+            {
+                "uid": "office_365",
+                "name": "Microsoft Office 365",
+                "category": "Other"
+            },
+            {
+                "uid": "microsoft_powershell",
+                "name": "Microsoft PowerShell",
+                "category": "Deployment Tools"
+            },
+            {
+                "uid": "mobile_friendly",
+                "name": "Mobile Friendly",
+                "category": "Other"
+            },
+            {
+                "uid": "opensearch",
+                "name": "OpenSearch",
+                "category": "ERP"
+            },
+            {
+                "uid": "outlook",
+                "name": "Outlook",
+                "category": "Email Providers"
+            },
+            {
+                "uid": "prometheus",
+                "name": "Prometheus",
+                "category": "Database"
+            },
+            {
+                "uid": "python",
+                "name": "Python",
+                "category": "Frameworks and Programming Languages"
+            },
+            {
+                "uid": "rest",
+                "name": "REST",
+                "category": "Frameworks and Programming Languages"
+            },
+            {
+                "uid": "react",
+                "name": "React",
+                "category": "CSS and JavaScript Libraries"
+            },
+            {
+                "uid": "sns",
+                "name": "SNS",
+                "category": "Social Media Marketing"
+            },
+            {
+                "uid": "selenium_webdriver",
+                "name": "Selenium WebDriver",
+                "category": "Frameworks and Programming Languages"
+            },
+            {
+                "uid": "sendinblue",
+                "name": "SendInBlue",
+                "category": "Email Marketing"
+            },
+            {
+                "uid": "sizmek_mediamind",
+                "name": "Sizmek (MediaMind)",
+                "category": "Ad Servers"
+            },
+            {
+                "uid": "slack",
+                "name": "Slack",
+                "category": "Chats"
+            },
+            {
+                "uid": "terraform",
+                "name": "Terraform",
+                "category": "Deployment Tools"
+            },
+            {
+                "uid": "terragrunt",
+                "name": "Terragrunt",
+                "category": "Deployment Tools"
+            },
+            {
+                "uid": "tor",
+                "name": "Tor",
+                "category": "Security"
+            },
+            {
+                "uid": "whatsapp",
+                "name": "WhatsApp",
+                "category": "Communication and Collaboration"
+            },
+            {
+                "uid": "woo_commerce",
+                "name": "Woo Commerce",
+                "category": "E-commerce Platforms"
+            },
+            {
+                "uid": "wordpress_org",
+                "name": "WordPress.org",
+                "category": "CMS"
+            },
+            {
+                "uid": "go",
+                "name": "go+",
+                "category": "Frameworks and Programming Languages"
+            },
+            {
+                "uid": "recaptcha",
+                "name": "reCAPTCHA",
+                "category": "Captcha"
+            }
+        ],
+        "org_chart_root_people_ids": [],
+        "org_chart_sector": "OrgChart::SectorHierarchy::Rules::IT",
+        "org_chart_removed": null,
+        "org_chart_show_department_filter": null,
+        "departmental_head_count": {
+            "consulting": 11,
+            "human_resources": 11,
+            "operations": 7,
+            "engineering": 135,
+            "administrative": 1,
+            "support": 9,
+            "arts_and_design": 3,
+            "sales": 5,
+            "legal": 3,
+            "marketing": 10,
+            "media_and_commmunication": 1,
+            "information_technology": 1,
+            "business_development": 6,
+            "finance": 2,
+            "data_science": 4,
+            "entrepreneurship": 1,
+            "accounting": 0,
+            "product_management": 0,
+            "education": 0
+        },
+        "organization_headcount_six_month_growth": 0.01595744680851064,
+        "organization_headcount_twelve_month_growth": 0.0821529745042493,
+        "organization_headcount_twenty_four_month_growth": 0.3403508771929825
+    }
+}
