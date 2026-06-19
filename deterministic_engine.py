@@ -4,9 +4,16 @@ import datetime
 
 class DeterministicEngine:
     def __init__(self):
-        self.OBS_TOOLS = {"datadog", "new relic", "prometheus", "grafana", "pagerduty", "opsgenie", "splunk", "elastic", "cloudwatch", "dynatrace"}
-        self.DATA_WAREHOUSES = {"snowflake", "databricks", "redshift", "bigquery", "dbt", "spark", "kafka", "airflow", "big data"}
-        self.AI_ENG_TOOLS = {"openai", "llm", "generative ai", "machine learning", "ml platform", "mlops", "pytorch", "tensorflow", "hugging face", "vector database", "langchain", "artificial intelligence", "ai"}
+        sk_path = os.path.join(os.path.dirname(__file__), "shared_knowledge.json")
+        try:
+            with open(sk_path, "r", encoding="utf-8") as f:
+                self.knowledge = json.load(f)
+        except Exception as e:
+            print(f"Error loading shared knowledge: {e}")
+            self.knowledge = {"tech_taxonomies": {}, "industry_clusters": {}}
+            
+        self.tech = self.knowledge.get("tech_taxonomies", {})
+        self.industries = self.knowledge.get("industry_clusters", {})
 
     def _get_segment(self, company):
         industry = (company.get("industry") or "").lower()
@@ -74,77 +81,150 @@ class DeterministicEngine:
         
         scores = {}
         displacements = {}
+        reasons = {}
 
         # 1. Cloud & DevSecOps
         s_cloud = 1
-        if tech_stack.intersection({"jenkins", "bamboo", "gocd", "manual deployments"}):
+        reason_cloud = "Weak fit"
+        if tech_stack.intersection(set(self.tech.get("legacy_cicd", []))):
             s_cloud = 3
-        elif any("retail" in industry for _ in ["retail"]) and not tech_stack.intersection({"kubernetes", "k8s"}):
+            reason_cloud = "Legacy CI/CD or manual deployments detected"
+        elif any(x in industry for x in self.industries.get("retail", [])) and not tech_stack.intersection({"kubernetes", "k8s"}):
             s_cloud = 3
+            reason_cloud = "Retail sector lacking Kubernetes"
         elif segment == "GCC" and years_ago <= 2:
             s_cloud = 3
-        elif tech_stack.intersection({"aws", "azure", "gcp", "terraform", "kubernetes", "k8s", "helm", "ansible", "continuous integration", "continuous delivery", "devops"}):
+            reason_cloud = "GCC in first 2 years needing standardization"
+        elif tech_stack.intersection(set(self.tech.get("modern_cicd", []))) or tech_stack.intersection(set(self.tech.get("cloud_infrastructure", []))):
             s_cloud = 2
+            reason_cloud = "Modern infrastructure present but could use orchestration"
             
-        if tech_stack.intersection({"harness", "backstage"}):
+        if tech_stack.intersection(set(self.tech.get("displacement_cicd", []))):
             s_cloud = max(1, s_cloud - 1)
             displacements["Cloud & DevSecOps"] = "-1 (Harness/Backstage detected)"
+            reason_cloud += " [Displaced by competitor]"
+        
         scores["Cloud & DevSecOps"] = s_cloud
+        reasons["Cloud & DevSecOps"] = reason_cloud
 
         # 2. AI Led SRE & Observability
         s_sre = 1
-        has_modern_obs = tech_stack.intersection(self.OBS_TOOLS)
-        if tech_stack.intersection({"nagios", "zabbix"}) or (tech_stack and not has_modern_obs):
+        reason_sre = "Weak fit"
+        has_commercial_obs = tech_stack.intersection(set(self.tech.get("commercial_observability", [])))
+        has_legacy_obs = tech_stack.intersection(set(self.tech.get("legacy_observability", [])))
+        has_oss_obs = tech_stack.intersection(set(self.tech.get("oss_observability", [])))
+        
+        if has_legacy_obs or (tech_stack and not has_commercial_obs and not has_oss_obs):
             s_sre = 3
-        elif segment == "SAAS_ISV" and not has_modern_obs: # Gaming/Digital Native approx
+            reason_sre = "Legacy or no observability detected"
+        elif has_oss_obs:
             s_sre = 3
-        elif "banking" in industry or "financial" in industry or "bfsi" in industry:
-            if not tech_stack.intersection({"datadog", "dynatrace", "splunk"}):
-                s_sre = 3
-        elif has_modern_obs:
+            reason_sre = "Open Source observability detected; strong fit for REMS AIOps layer"
+        elif segment == "SAAS_ISV" and not has_commercial_obs:
+            s_sre = 3
+            reason_sre = "Digital Native lacking commercial observability"
+        elif any(x in industry for x in self.industries.get("bfsi", [])) and not has_commercial_obs:
+            s_sre = 3
+            reason_sre = "BFSI requiring high uptime but lacking commercial observability"
+        elif has_commercial_obs:
             s_sre = 2
+            reason_sre = "Commercial observability present; possible displacement opportunity"
             
-        if tech_stack.intersection({"dynatrace", "splunk", "splunk itsi"}):
+        if tech_stack.intersection(set(self.tech.get("displacement_observability", []))):
             s_sre = max(1, s_sre - 1)
             displacements["AI Led SRE & Observability"] = "-1 (Dynatrace/Splunk detected)"
+            reason_sre += " [Displaced by mature competitor]"
+            
         scores["AI Led SRE & Observability"] = s_sre
+        reasons["AI Led SRE & Observability"] = reason_sre
 
         # 3. AI Led App Modernization
         s_app = 1
-        if tech_stack.intersection({"java ee", "websphere", ".net framework", "cobol", "oracle", "mainframe", "on_prem"}):
+        reason_app = "Weak fit"
+        if tech_stack.intersection(set(self.tech.get("legacy_app", []))):
             s_app = 3
+            reason_app = "Legacy enterprise application stack detected"
         scores["AI Led App Modernization"] = s_app
+        reasons["AI Led App Modernization"] = reason_app
 
         # 4. Data Engineering
         s_data = 1
-        has_dw = tech_stack.intersection(self.DATA_WAREHOUSES)
-        has_db = tech_stack.intersection({"mysql", "postgresql", "oracle", "sql server"})
+        reason_data = "Weak fit"
+        has_dw = tech_stack.intersection(set(self.tech.get("modern_dw", [])))
+        has_db = tech_stack.intersection(set(self.tech.get("legacy_db", [])))
+        
         if has_db and not has_dw:
             s_data = 3
-        elif "healthcare" in industry or "pharma" in industry:
-            if not tech_stack.intersection({"airflow", "dbt"}):
-                s_data = 3
+            reason_data = "Basic databases present without data warehouse"
+        elif any(x in industry for x in self.industries.get("healthcare", [])) and not tech_stack.intersection(set(self.tech.get("data_pipelines", []))):
+            s_data = 3
+            reason_data = "Healthcare requiring data governance but lacking modern pipelines"
         elif has_dw:
             s_data = 2
+            reason_data = "Modern data warehouse present"
             
         if {"snowflake", "dbt", "databricks"}.issubset(tech_stack):
             s_data = max(1, s_data - 1)
             displacements["Data Engineering"] = "-1 (Snowflake+dbt+Databricks detected)"
+            reason_data += " [Displaced by comprehensive data stack]"
+            
         scores["Data Engineering"] = s_data
+        reasons["Data Engineering"] = reason_data
 
         # 5. Enterprise AI
         s_ai = 1
-        has_ai = tech_stack.intersection(self.AI_ENG_TOOLS)
-        if (tech_stack.intersection(self.DATA_WAREHOUSES) and not has_ai) or has_ai:
+        reason_ai = "Weak fit"
+        has_ai = tech_stack.intersection(set(self.tech.get("ai_tools", [])))
+        
+        if (tech_stack.intersection(set(self.tech.get("modern_dw", []))) and not has_ai) or has_ai:
             s_ai = 3
+            reason_ai = "Data infrastructure present, ready for Enterprise AI or AI initiatives detected"
             
-        if tech_stack.intersection({"azure openai", "vertex ai"}):
+        if tech_stack.intersection(set(self.tech.get("displacement_ai", []))):
             s_ai = max(1, s_ai - 1)
             displacements["Enterprise AI"] = "-1 (Hyperscaler AI detected)"
+            reason_ai += " [Displaced by Hyperscaler AI]"
+            
         scores["Enterprise AI"] = s_ai
+        reasons["Enterprise AI"] = reason_ai
+
+        # 6. Enterprise Cloud Security
+        s_sec = 1
+        reason_sec = "Weak fit"
+        has_scanners = tech_stack.intersection(set(self.tech.get("security_scanners", [])))
+        
+        if not has_scanners:
+            s_sec = 3
+            reason_sec = "Lack of security scanning tools detected"
+        elif company.get("upcoming_compliance_deadline_6m"):
+            s_sec = 3
+            reason_sec = "Upcoming compliance deadline"
+        elif has_scanners:
+            s_sec = 2
+            reason_sec = "Some security scanners present but could be unified"
+            
+        scores["Enterprise Cloud Security"] = s_sec
+        reasons["Enterprise Cloud Security"] = reason_sec
+
+        # 7. Professional Services
+        s_prof = 1
+        reason_prof = "Weak fit"
+        
+        if len(tech_stack) >= 20:
+            s_prof = 3
+            reason_prof = "High tech density (>20 tools) indicates need for niche squads"
+        elif company.get("active_tech_job_postings_count", 0) >= 3:
+            s_prof = 3
+            reason_prof = "Mass tech hiring indicates scale augmentation needs"
+        elif any(x in industry for x in self.industries.get("si_partner", [])):
+            s_prof = 3
+            reason_prof = "System Integrator / Consulting indicates potential White-Label partnership"
+            
+        scores["Professional Services"] = s_prof
+        reasons["Professional Services"] = reason_prof
 
         primary = max(scores, key=scores.get)
-        return scores, primary, scores[primary], displacements
+        return scores, primary, scores[primary], displacements, reasons
 
     def evaluate_signals(self, company, metadata, segment):
         score = 0
@@ -204,11 +284,12 @@ class DeterministicEngine:
         critical_gaps = sum(1 for v in fit_scores.values() if v == 3)
         if critical_gaps >= 3 or (segment == "GCC" and company.get("founded_year", 0) >= datetime.datetime.now().year - 1):
             return "Managed Service"
-        if primary_offering == "Cloud & DevSecOps": return "Managed Service" if segment in ["GCC", "Large Enterprise"] else "T&M — Time & Material"
-        if primary_offering == "AI Led SRE & Observability": return "Product" if segment == "SAAS_ISV" else "Managed Service"
-        if primary_offering == "AI Led App Modernization": return "Solution / One Time Project"
-        if primary_offering == "Data Engineering": return "Managed Service"
-        if primary_offering == "Enterprise AI": return "Managed Service" if segment == "Large Enterprise" else "T&M — Time & Material"
+        
+        # Check mapping from shared knowledge
+        for off in self.knowledge.get("offerings", []):
+            if off.get("name") == primary_offering:
+                return off.get("default_engagement", "T&M — Time & Material")
+                
         return "T&M — Time & Material"
 
     def score(self, company_data):
@@ -216,7 +297,7 @@ class DeterministicEngine:
         tech_stack = self._extract_tech_stack(company_data)
         metadata = self._get_metadata(company_data)
 
-        fit_scores, primary_offering, primary_score, displacements = self.evaluate_fit(company_data, tech_stack, segment)
+        fit_scores, primary_offering, primary_score, displacements, reasons = self.evaluate_fit(company_data, tech_stack, segment)
         signal_score, active_signals = self.evaluate_signals(company_data, metadata, segment)
         
         priority_score = (primary_score * 3) + signal_score
@@ -231,6 +312,7 @@ class DeterministicEngine:
             "company_name": company_data.get("name", "Unknown"),
             "segment": segment,
             "fit_scores": fit_scores,
+            "fit_reasons": reasons,
             "displacements": displacements,
             "primary_offering": primary_offering,
             "primary_fit_score": primary_score,

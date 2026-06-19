@@ -1,0 +1,69 @@
+{
+  "offerings": [
+    {
+      "name": "Cloud & DevSecOps",
+      "product": "BuildPiper",
+      "default_engagement": "Managed Service"
+    },
+    {
+      "name": "AI Led SRE & Observability",
+      "product": "REMS / Olly",
+      "default_engagement": "Managed Service"
+    },
+    {
+      "name": "AI Led App Modernization",
+      "product": "App Modernization Services",
+      "default_engagement": "Solution / One Time Project"
+    },
+    {
+      "name": "Data Engineering",
+      "product": "Governance layer, Data quality framework",
+      "default_engagement": "Managed Service"
+    },
+    {
+      "name": "Enterprise AI",
+      "product": "Enterprise AI Solutions",
+      "default_engagement": "T&M \u2014 Time & Material"
+    },
+    {
+      "name": "Enterprise Cloud Security",
+      "product": "Wazuh / DevSecOps Security",
+      "default_engagement": "Managed Service"
+    },
+    {
+      "name": "Professional Services",
+      "product": "Niche Squads / Retainers",
+      "default_engagement": "T&M \u2014 Time & Material"
+    }
+  ],
+  "tech_taxonomies": {
+    "legacy_cicd": ["jenkins", "bamboo", "gocd", "manual deployments", "teamcity"],
+    "modern_cicd": ["github actions", "gitlab ci", "argocd", "circleci", "tekton"],
+    "displacement_cicd": ["harness", "backstage"],
+    
+    "oss_observability": ["prometheus", "grafana", "loki", "tempo", "jaeger", "opentelemetry"],
+    "commercial_observability": ["datadog", "dynatrace", "splunk", "new relic", "appdynamics", "cloudwatch", "splunk itsi"],
+    "legacy_observability": ["nagios", "zabbix", "icinga"],
+    "displacement_observability": ["dynatrace", "splunk", "splunk itsi"],
+    
+    "legacy_app": ["java ee", "websphere", ".net framework", "cobol", "oracle", "mainframe", "on_prem", "on-premise"],
+    
+    "legacy_db": ["mysql", "postgresql", "sql server", "mariadb"],
+    "modern_dw": ["snowflake", "databricks", "redshift", "bigquery", "dbt"],
+    "data_pipelines": ["airflow", "kafka", "spark", "glue", "nifi"],
+    
+    "ai_tools": ["openai", "llm", "generative ai", "machine learning", "ml platform", "mlops", "pytorch", "tensorflow", "hugging face", "vector database", "langchain", "artificial intelligence", "ai", "llmops", "rag", "vertex ai", "azure openai"],
+    "displacement_ai": ["azure openai", "vertex ai"],
+    
+    "security_scanners": ["sonarqube", "prisma", "blackduck", "coverity", "gitleaks", "snyk", "checkmarx", "fortify"],
+    "cloud_infrastructure": ["aws", "azure", "gcp", "terraform", "kubernetes", "k8s", "helm", "ansible"]
+  },
+  "industry_clusters": {
+    "retail": ["retail", "e-commerce", "d2c", "ecommerce"],
+    "bfsi": ["banking", "financial", "bfsi", "insurance", "payments", "wealth management"],
+    "healthcare": ["healthcare", "pharma", "digital health"],
+    "telecom": ["telecom", "media", "entertainment", "streaming"],
+    "digital_native": ["gaming", "social media", "consumer internet", "marketplace"],
+    "si_partner": ["consulting", "system integrator", "it services"]
+  }
+}

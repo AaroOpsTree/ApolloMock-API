@@ -1,15 +1,39 @@
 {
   "company_name": "Apollo.io",
-  "step_1_offering_fit_analysis": "Cloud & DevSecOps (BuildPiper) \u2013 base score 3, no -1 displacement.",
-  "step_2_signal_analysis": "Medium gravity: Active hiring for 3+ engineering roles (+2). Low gravity: Active hiring for 1-2 engineering roles (+1). Low gravity: Calendar signal (June peak month) (+1). Low gravity: High tech density (>20 tools) (+1). Total = 5.",
-  "step_3_math_calculation": "(3 * 3) + 5 = 14",
-  "recommended_offering": "Cloud & DevSecOps",
-  "recommended_product": "BuildPiper",
-  "engagement_model": "Managed Service",
+  "matched_technologies": [
+    "AI",
+    "Salesforce",
+    "Hubspot",
+    "Google Workspace",
+    "Stripe",
+    "Python",
+    "Cloudflare Hosting",
+    "Cloudflare DNS",
+    "Drift",
+    "Zendesk",
+    "SharePoint",
+    "WP Engine",
+    "Rackspace MailGun",
+    "Basis",
+    "Canva",
+    "Circle",
+    "Render",
+    "Reviews",
+    "Mobile Friendly",
+    "Webmail"
+  ],
+  "matched_industry": "information technology & services",
+  "step_1_offering_fit_analysis": "Primary Offering: Enterprise AI. Base Fit Score: 3. No displacement applied as no mature competitor tooling detected.",
+  "step_2_signal_analysis": "High Gravity: Funding round (last 3 months) +3. Medium Gravity: Active hiring for 3+ tech roles (engineering) +2. Low Gravity: High tech density (20+ tools) +1. Total Signal Score: 6.",
+  "step_3_math_calculation": "(3 * 3) + 6 = 15",
+  "evidence_backed_reasoning": "Apollo.io's tech stack includes AI, Salesforce, and Hubspot, aligning with Enterprise AI's focus on data infrastructure and AI tooling. The company's recent funding round and engineering hiring indicate readiness to invest in AI solutions.",
+  "recommended_offering": "Enterprise AI",
+  "recommended_product": "Enterprise AI",
+  "engagement_model": "Product (Licensing)",
   "scores": {
     "primary_offering_fit_score": 3,
-    "total_signal_score": 5
+    "total_signal_score": 6
   },
-  "priority_score": 14,
-  "priority_band": "MEDIUM"
+  "priority_score": 15,
+  "priority_band": "HIGH"
 }
