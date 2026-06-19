@@ -1,0 +1,180 @@
+OpsTree
+GTM Intelligence Platform
+Scoring Framework & Signal Intelligence Guide
+Version 1.0  |  Prepared by Manu, GTM Strategy Lead
+
+  What Is This Framework
+
+The OpsTree GTM Intelligence Platform evaluates every prospect company on a structured scoring system. This document explains exactly how that system works — what gets scored, how signals are weighted, and how the final priority rank is calculated.
+
+The goal is simple: ensure OpsTree's sales and marketing teams spend time on the right companies, at the right moment, with the right offering.
+
+  The Priority Score Formula
+
+Priority Score  =  ( Offering Fit Score  ×  3 )  +  Signal Score  −  Negative Score
+
+Maximum possible score: 21   |   Minimum: 0
+
+| Component | Max Value | What it represents |
+| Offering Fit Score × 3 | 9 (3 × 3) | How well OpsTree can solve a critical gap at this company. Anchors the score — a bad fit company can never rank high regardless of signals. |
+| Signal Score | 12 (capped) | How ready this company is to buy right now. Weighted by buying intent gravity — not all signals are equal. |
+| Negative Score | Variable | Deduction when a problem is already solved. Prevents OpsTree from chasing companies that do not need us. |
+
+  Priority Bands — What Each Score Means
+
+| Band | Score Range | Action Required | What it means |
+| HIGH | 15 and above | Sales outreach within 2 weeks | Strong fit + active buying signals. This company is likely in a decision-making window right now. Do not delay. |
+| MEDIUM | 9 to 14 | Marketing nurture + sales queue | Good fit but buying trigger not yet confirmed, or strong signals but moderate fit. Keep warm — do not ignore. |
+| LOW | Below 9 | Monitor monthly | Not ready yet. Could move up if a trigger event occurs. Check back next month. |
+| WATCH | Fit score 1 on all offerings | Do not pursue this cycle | No meaningful OpsTree angle exists for this company right now. Remove from active pipeline. |
+
+
+  Layer 1 — Offering Fit Score
+
+Claude AI scores each of OpsTree's five offerings on a scale of 1 to 3 based on the company's tech stack, industry, and scale. The system takes the highest single offering score as the primary Fit Score. This score is then multiplied by 3 in the formula — making fit the anchor of every priority calculation.
+
+| Offering | Score 3 when (strongest OpsTree fit) |
+| Cloud & DevSecOps | Jenkins, Bamboo, GoCD, manual deployments detected. No IDP present. Large engineering team with fragmented CI-CD. Compliance pressure due to industry. |
+| AI Led SRE & Observability | No observability tooling or only basic Nagios/Zabbix. Production systems at scale with no unified monitoring. High uptime criticality — BFSI, e-commerce, gaming. |
+| AI Led App Modernization | Java EE, WebSphere, .NET Framework, COBOL, Oracle legacy, mainframe detected. On-premise signals. Monolithic architecture. Modernisation stated as a board priority. |
+| Data Engineering | MySQL or PostgreSQL only. No data warehouse, no pipeline tooling. High data volume given company size and industry. No central data platform. |
+| Enterprise AI | Data infrastructure present but no AI tooling detected. AI is a stated board priority. Clear use cases identified but no execution yet. |
+
+Score 2 — Moderate fit. Some signals present but problem partially addressed.
+Score 1 — Weak fit. Problem largely solved or company not ready for this offering.
+
+Industry Context — Why the Same Gap Scores Differently
+
+The platform applies industry context when scoring. The same missing tool scores differently depending on what industry the company is in.
+
+| Industry | What gets elevated to Score 3 | Why it matters more here |
+| BFSI | Absence of compliance tooling, observability, or security governance | One production incident or compliance failure means regulatory action and direct revenue loss |
+| Healthcare & Pharma | Absence of data governance, audit trail, and regulatory reporting tools | HIPAA, GxP, and pharma compliance create forced modernisation with hard deadlines |
+| Retail & E-commerce | Absence of high availability infrastructure and release velocity tooling | Downtime during festive season or peak sale = direct and measurable revenue loss |
+| Digital Native & Gaming | Absence of observability and deployment automation at scale | These companies run at extreme scale — manual operations are existential risks |
+| GCC | Absence of DevSecOps standardisation in first two years of operation | GCCs inherit global parent standards — non-compliance creates reputational and audit risk |
+
+
+  Layer 2 — Signal Score
+
+Signals tell us how ready a company is to buy right now. Not all signals are equal — they are weighted by their buying intent gravity. The total signal score is capped at 12 regardless of how many signals are present. This prevents inflated scores from stacking low-gravity signals.
+
+HIGH GRAVITY  —  +3 points each
+These are hard buying signals. Budget exists or a decision is imminent. Act immediately.
+
+| Signal | Why this is a hard buying signal |
+| Funding round — last 3 months | Budget has been allocated and approved. Company is in growth mode. Decision timeline is short. |
+| New CTO / CIO / CDO hired — last 90 days | Fresh mandate to change the engineering stack. The first 90 days is when decisions get made. This window closes fast. |
+| DRHP filed or IPO within 6 months | Technology credibility is under investor scrutiny. Gaps in infrastructure become liabilities before listing. |
+| GCC announced or first year of setup | Greenfield operation — everything needs to be built. OpsTree can become a founding delivery partner. |
+
+MEDIUM GRAVITY  —  +2 points each
+Strong indicators of buying intent. Not immediately urgent but worth active pursuit.
+
+| Signal | Why this still matters |
+| Funding round — 3 to 6 months ago | Budget likely still available but deployment may have started. Act before it gets allocated elsewhere. |
+| New tech leader — 3 to 6 months in | Still in mandate phase. Has had time to assess the situation and is now ready to make vendor decisions. |
+| Active hiring for 3 or more tech roles simultaneously | Scaling signal. Company is growing faster than their current infrastructure can support. |
+| Regulatory deadline — DPDP, RBI, SEBI — next 6 months | Forced modernisation with a hard deadline. Compliance is not optional. |
+| AWS or Google Gemini partnership announced | Company is invested in the cloud ecosystem OpsTree operates in. Warm entry via partnership narrative. |
+
+LOW GRAVITY  —  +1 point each
+Directional signals. Good to know, not enough on their own. Use to break ties between similar scores.
+
+| Signal | What it tells us |
+| Active hiring for 1 to 2 specific roles | Directional — confirms the area of pain but not the urgency. |
+| Calendar signal — festive season, quarter end, peak season | Auto-detected based on industry + current month. A retailer approaching Diwali has a predictable pressure point. |
+| High release velocity — feature flags, canary tooling detected | Company ships frequently. Manual deployments cannot sustain this pace. BuildPiper angle. |
+| High tech density — 20+ tools in stack | Large, complex engineering organisation. OpsTree's services address organisations at this scale. |
+| Engineering blog or open source contributions | Signals technical maturity and an engineering-first culture — receptive to OpsTree's approach. |
+
+Signal Score Cap: Maximum 12 points regardless of total ticks. Prevents positive bias from stacking weak signals.
+
+
+  Layer 3 — Negative Signals & Displacement
+
+When a company already has a sophisticated tool in place, it reduces the fit score for that offering. This prevents OpsTree from pursuing companies where the problem is already solved.
+
+Critically — a negative signal never disqualifies a company entirely. It changes the sales angle from gap-filling to value upgrade. The offering stays as a secondary entry with a displacement pitch.
+
+| Tool Detected | Offering Affected | Score Impact | Displacement Angle — What Sales Says |
+| Harness or Backstage | Cloud & DevSecOps | −1 on fit score | BuildPiper: lower cost, no vendor lock-in, OpsTree-managed, better for Indian team scale |
+| Dynatrace or Splunk ITSI | AI Led SRE & Observability | −1 on fit score | REMS/Olly: on-premise setup, zero data ingestion cost, full-stack AI layer Dynatrace lacks natively |
+| Snowflake + dbt + Databricks together | Data Engineering | −1 on fit score | Governance layer, data quality and AI readiness framework on top of existing mature stack |
+| Azure OpenAI or Vertex AI in production | Enterprise AI | −1 on fit score | Enterprise-wide rollout, governance, and GenAI scaling — beyond what a single platform deployment covers |
+
+Important: a −1 never takes a score below 1. The minimum offering fit score is always 1.
+
+
+  Engagement Models — How OpsTree Engages
+
+The platform recommends one of five engagement models based on the pattern of scores, signals, and tech stack. Each model requires a different sales approach and commercial structure.
+
+| Model | When it applies | What it means commercially |
+| Managed Service | 3+ critical gaps. Lean team relative to scale. GCC first year. | OpsTree owns and runs the function end-to-end with SLAs. Recurring revenue. Highest deal value. |
+| Solution / One Time Project | Legacy infrastructure. New leader with mandate. Defined transformation scope. | Fixed scope, fixed price. Delivery and handback. Strong path to managed service post-project. |
+| T&M — Time & Material | Sophisticated stack but specific skill gap. Large capable team needing augmentation. | OpsTree fills a precise capability gap. Flexible, grows with need. Good for proving value before expanding. |
+| Product | Builder mindset. Strong internal platform team. Series D+ SaaS. | BuildPiper or REMS/Olly licensed and self-managed. Lower margin but scalable. Company controls deployment. |
+| Combination | Multiple signals. Rapid scaling. Funding + leadership change together. | Product licensing plus managed service. Strongest commercial structure. Multiple entry points simultaneously. |
+
+
+  Warm Path Engine — Network Intelligence
+
+Before any cold outreach, the platform checks if OpsTree already has a connection into the prospect company. A warm path always takes priority over cold contact.
+
+Match Confidence Score
+
+When a potential match is found between the alumni network and an employee at the prospect company, the platform calculates a confidence score from 0 to 100.
+
+| Matching Signal | Points | Notes |
+| Full name exact match | +30 | Case insensitive. Most reliable individual signal. |
+| Last name exact match | +15 |  |
+| First name exact match | +10 |  |
+| Designation similarity | +20 | Claude compares titles contextually — not keyword match. Head of Platform and VP Engineering both map to similar roles. |
+| Location match — same city | +15 |  |
+| Previous company in Apollo work history | +20 | Apollo sometimes surfaces past employers — strong corroborating signal when present. |
+
+| Confidence Band | Score | UI Label | Recommended Action |
+| HIGH | 80 to 100 | Very likely same person | Connected leader reaches out directly. Warm call, not cold email. |
+| MEDIUM | 50 to 79 | Possible match — verify first | Click LinkedIn URL in alumni sheet to confirm before acting. |
+| LOW | Below 50 | Weak — common name | Manual check required. Do not escalate to leadership without confirmation. |
+
+
+  Target Industries & Segments
+
+Three Segments — Who OpsTree Pursues
+
+| Segment | Profile | Primary buyer personas |
+| Large Enterprise | 1,000 to 50,000 employees. 100 to 1,000+ engineers. Cloud spend above Rs 5 Crore. | CTO, CIO, Head of Engineering, Head of Cloud, Head of Data |
+| GCC — Global Capability Centre | 200 to 10,000 engineers in India. Building global platforms. Reducing global tech costs. | MD India, GCC Head, Head of Engineering India, Head of Platform India |
+| SaaS / ISV / Digital Native | Series D and beyond. 100 to 1,000 engineers. USD 20M to 200M ARR. IPO-bound. | CTO, SVP Engineering, CISO, Head of Platform |
+
+Eleven Industry Clusters
+
+| Industry Cluster | Examples |
+| Financial Services — BFSI | Banking, NBFC, Insurance, Payments, Broking, Wealth Management |
+| Retail, E-commerce & D2C | Pure-play e-commerce, direct-to-consumer brands, omnichannel retail |
+| Digital Native & High Scale Platforms | Gaming, Fantasy Sports, Social Media, Consumer Internet, Marketplace — Dream11, ShareChat, Swiggy |
+| Travel & Logistics | OTAs, logistics platforms, freight tech, travel B2B |
+| Telecom, Media & Entertainment | Telecom operators, streaming platforms, OTT, media companies |
+| Healthcare & Pharma | Hospital chains, diagnostics, pharma R&D, digital health |
+| Education & Edtech | EdTech platforms, universities, online learning |
+| HRMS & SaaS Product Companies | Keka, Darwinbox and the broader B2B SaaS product cluster |
+| GCC in India | Global Capability Centres across all parent company industries |
+| Data Center & Infrastructure | DC operators, hyperscaler partner cos, infrastructure tech — Vizag cluster |
+| Government & Public Sector | State and central government digital transformation, PSU tech arms |
+
+
+  How to Use the Platform — Quick Reference
+
+| # | Step | What happens |
+| 1 | Discovery — Natural Language | Type a prompt: "Show me 30 GCCs in Hyderabad actively expanding in 2025". Claude browses news, analyst reports and press releases — not just Apollo. Returns a contextually rich list with buying signals already surfaced. |
+| 2 | Discovery — Structured Search | Fill segment, industry, city, and results count. Apollo API returns matching companies from its database. Faster but limited to what Apollo knows. |
+| 3 | Stack Analysis | For any company in the list, click Analyse. Apollo pulls the tech stack automatically. Claude scores all five offerings, calculates signals, determines engagement model and entry point. |
+| 4 | Add Manual Signals | Tick confirmed signals from Sales Navigator and news research — funding, leadership hire, DRHP, GCC expansion, DPDP compliance pressure. Hiring role and leader title dropdowns with Claude inference. |
+| 5 | Warm Path Check | Platform cross-references the alumni and connect list against the prospect company's employees. Surfaces potential matches with confidence score. Confirm or dismiss in one click. |
+| 6 | Contact Intelligence | Platform surfaces the right decision-maker persona based on the primary entry point. Email via Apollo. Phone via SignalHire fallback. LinkedIn URL for verification. |
+| 7 | Save to Tracker | All analysed companies are saved in the platform tracker. Ranked by priority score. Filterable by band, segment, industry, and engagement model. |
+| 8 | Unrecognised Tool Log | Any tool in the Apollo stack that Claude could not classify is shown at the bottom of each analysis. Review monthly and report to the GTM team to keep the system prompt updated. |
+
+This document is confidential and intended for internal OpsTree use only. The scoring framework is version 1.0 and will be refined based on field feedback.

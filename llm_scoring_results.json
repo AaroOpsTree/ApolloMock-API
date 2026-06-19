@@ -1,0 +1,15 @@
+{
+  "company_name": "Apollo.io",
+  "step_1_offering_fit_analysis": "Cloud & DevSecOps (BuildPiper) \u2013 base score 3, no -1 displacement.",
+  "step_2_signal_analysis": "Medium gravity: Active hiring for 3+ engineering roles (+2). Low gravity: Active hiring for 1-2 engineering roles (+1). Low gravity: Calendar signal (June peak month) (+1). Low gravity: High tech density (>20 tools) (+1). Total = 5.",
+  "step_3_math_calculation": "(3 * 3) + 5 = 14",
+  "recommended_offering": "Cloud & DevSecOps",
+  "recommended_product": "BuildPiper",
+  "engagement_model": "Managed Service",
+  "scores": {
+    "primary_offering_fit_score": 3,
+    "total_signal_score": 5
+  },
+  "priority_score": 14,
+  "priority_band": "MEDIUM"
+}
